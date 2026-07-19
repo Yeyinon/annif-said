@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Quicksand:wght@400;500;600;700&family=Special+Elite&display=swap');
+
+:root {
+  /* ---- rose clair ---- */
+  --blush-50: #fff6fa;
+  --blush-100: #ffe9f2;
+  --pink-100: #ffd9e9;
+  --pink-200: #ffbedd;
+  --pink-300: #ff9dc9;
+  --pink-400: #ff7cb6;
+  --pink-500: #f5599b;
+
+  /* ---- bleu ---- */
+  --sky-50: #f3faff;
+  --sky-100: #e2f2ff;
+  --blue-100: #d3ecff;
+  --blue-200: #aedaff;
+  --blue-300: #86c6ff;
+  --blue-400: #5eaef2;
+  --blue-500: #3f93de;
+
+  /* ---- neutrals ---- */
+  --ink: #372e46;
+  --ink-soft: #746a86;
+  --ink-faint: #a89dbb;
+  --paper: #fffaf7;
+  --paper-line: #f0e2e8;
+  --white: #ffffff;
+
+  --shadow-soft: 0 20px 45px -15px rgba(120, 70, 130, 0.28);
+  --shadow-card: 0 12px 30px -12px rgba(90, 60, 120, 0.22);
+  --ring-pink: 0 0 0 1px rgba(255, 126, 182, 0.35);
+
+  --display: 'Fraunces', 'Georgia', serif;
+  --body: 'Quicksand', 'Segoe UI', sans-serif;
+  --type: 'Special Elite', 'Courier New', monospace;
+
+  font-family: var(--body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  background: linear-gradient(160deg, var(--blush-50) 0%, var(--sky-50) 55%, var(--blush-100) 100%);
+}
+
+#app {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+/* ---------- fond "aurore" partagé sur toute l'expérience ---------- */
+#app::before,
+#app::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: driftOrb 22s ease-in-out infinite alternate;
+}
+
+#app::before {
+  width: min(60vw, 620px);
+  height: min(60vw, 620px);
+  top: -10%;
+  left: -12%;
+  background: radial-gradient(circle at 30% 30%, var(--pink-200), transparent 70%);
+}
+
+#app::after {
+  width: min(55vw, 560px);
+  height: min(55vw, 560px);
+  bottom: -12%;
+  right: -10%;
+  background: radial-gradient(circle at 60% 60%, var(--blue-200), transparent 70%);
+  animation-delay: -9s;
+}
+
+@keyframes driftOrb {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(4%, 6%) scale(1.08);
+  }
+  100% {
+    transform: translate(-3%, -4%) scale(0.96);
+  }
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  color: var(--ink);
+  margin: 0;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+button {
+  font-family: var(--body);
+  font-weight: 600;
+}
+
+/* ---------- utilitaires d'animation partagés ---------- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1) rotate(20deg);
+  }
+}
+
+@keyframes blinkCaret {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
