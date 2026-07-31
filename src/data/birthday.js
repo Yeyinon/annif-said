@@ -12,7 +12,7 @@ const birthday = {
     memories: [
 
         {
-            image: "/photos/1.jpg",
+            image: "/photos/1.jpeg",
 
             title: "Un moment de paix 🌿🎧",
 
@@ -20,7 +20,7 @@ const birthday = {
         },
 
         {
-            image: "/photos/2.jpg",
+            image: "/photos/2.jpeg",
 
             title: "Les instants imparfaits 🤍",
 
@@ -28,7 +28,7 @@ const birthday = {
         },
 
         {
-            image: "/photos/3.jpg",
+            image: "/photos/3.jpeg",
 
             title: "Un sourire au quotidien ✨",
 
@@ -36,7 +36,7 @@ const birthday = {
         },
 
         {
-            image: "/photos/4.jpg",
+            image: "/photos/4.jpeg",
 
             title: "Vers de nouveaux horizons 🌊",
 
